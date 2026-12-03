@@ -1,3 +1,5 @@
+![LODless directional octrees](banner.jpg)
+
 # LODless directional octrees
 
 A little experiment with an idea I had about voxel octrees that need no level-of-detail colors
