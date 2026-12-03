@@ -17,7 +17,8 @@ all in one self-contained web page.
 
 ## Quick start
 
-Open the demo in a desktop browser. Drag to orbit, right-drag or shift-drag to pan,
+Open the [demo](https://github.com/dairin0d/lodless-directional-octree/releases/download/v1.0/ldo_demo.html)
+in a desktop browser. Drag to orbit, right-drag or shift-drag to pan,
 scroll to zoom, and click a pixel to see how its color was found. `.ldo` (this format), `.bin`
 (packed octree) and MagicaVoxel `.vox` files can be dropped onto the page or opened from the
 panel, and "Export .ldo file" saves the current model. An imported `.ldo` file is decoded back
