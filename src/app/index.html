@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LODless octrees</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #12151a;
+        color: #d6dae0;
+        font:
+          13px/1.45 system-ui,
+          sans-serif;
+      }
+      canvas.view {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        image-rendering: pixelated;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas.view:active {
+        cursor: grabbing;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #stats {
+        position: fixed;
+        left: 12px;
+        bottom: 12px;
+        max-width: min(760px, calc(100vw - 320px));
+        padding: 8px 10px;
+        background: rgba(18, 21, 26, 0.85);
+        border: 1px solid #2e343d;
+        border-radius: 6px;
+        font:
+          12px/1.5 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+      }
+      #stats b {
+        color: #ffd23f;
+        font-weight: 600;
+      }
+      .warning {
+        color: #ff9a6b;
+      }
+      #status {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 10px 16px;
+        background: rgba(18, 21, 26, 0.92);
+        border: 1px solid #2e343d;
+        border-radius: 6px;
+      }
+      #inspector {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        width: min(460px, calc(100vw - 320px));
+        max-height: calc(100vh - 200px);
+        overflow: auto;
+        padding: 10px 14px;
+        background: rgba(18, 21, 26, 0.94);
+        border: 1px solid #2e343d;
+        border-radius: 6px;
+      }
+      #inspector p,
+      #inspector ol {
+        margin: 6px 0;
+      }
+      #inspector b {
+        color: #ffd23f;
+        font-weight: 600;
+      }
+      #inspector-close {
+        float: right;
+        background: none;
+        border: none;
+        color: #9aa3ae;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .hint {
+        color: #8a929c;
+      }
+      .swatch {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 4px;
+        border: 1px solid #555;
+        vertical-align: -1px;
+      }
+      #split-divider {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: #ffd23f99;
+        pointer-events: none;
+      }
+      #explainer-host {
+        position: fixed;
+        inset: 0;
+        right: 260px;
+        overflow: auto;
+      }
+      .explainer2d {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 20px;
+      }
+      .explainer-main canvas {
+        width: min(568px, calc(100vw - 340px));
+      }
+      .explainer-side {
+        flex: 1;
+        min-width: 300px;
+        max-width: 560px;
+      }
+      .explainer-side h2 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        color: #ffd23f;
+      }
+      .explainer-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .explainer-side canvas.preview {
+        width: 192px;
+        image-rendering: pixelated;
+        border: 1px solid #2e343d;
+      }
+      .explainer-side table {
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .explainer-side td,
+      .explainer-side th {
+        padding: 2px 8px 2px 0;
+        text-align: left;
+        vertical-align: top;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: #222831;
+        border: 1px solid #3a424e;
+        border-radius: 4px;
+        padding: 2px 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="software-canvas" class="view"></canvas>
+    <canvas id="gpu-canvas" class="view" hidden></canvas>
+    <div id="split-divider" hidden></div>
+    <div id="explainer-host" hidden></div>
+    <div id="stats"></div>
+    <div id="status">Loading…</div>
+    <div id="inspector" hidden>
+      <button id="inspector-close" title="Close">×</button>
+      <div class="content"></div>
+    </div>
+    <input id="file-input" type="file" accept=".ldo,.vox,.bin" hidden />
+    <script type="application/octet-stream" id="embedded-model">
+      /*MODEL_BASE64*/
+    </script>
+    <script>
+      /*APP_BUNDLE*/
+    </script>
+  </body>
+</html>

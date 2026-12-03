@@ -1,0 +1,30 @@
+{
+  "name": "ldo-voxels",
+  "version": "2.0.0",
+  "private": true,
+  "description": "LODless directional octrees: encoder, decoder and renderers, as a single-page demo",
+  "license": "Unlicense",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc -p .",
+    "lint": "eslint src tests tools",
+    "format": "prettier --write .",
+    "check": "npm run typecheck && npm run lint && prettier --check . && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "lil-gui": "^0.21.0"
+  }
+}
